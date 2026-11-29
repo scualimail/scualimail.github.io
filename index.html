@@ -380,12 +380,32 @@
                 <p>© 2026 BG Remover: Private AI Studio. All Rights Reserved.</p>
             </div>
 
+            <!-- LIVE VISIT COUNTER -->
+            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-900 border border-slate-800 text-xs font-bold text-slate-300">
+                <span>👁️ Website Visits:</span>
+                <span id="visitCount" class="text-brand-400 font-extrabold">1,248</span>
+            </div>
+
             <div class="flex items-center gap-6 font-semibold">
                 <a href="https://scualimail.github.io/BG-Remover-Privacy-Policy/privacy-policy.html" target="_blank" rel="noopener" class="hover:text-brand-400 transition">Privacy Policy</a>
                 <a href="https://play.google.com/store/apps/details?id=com.scualimail.bgremover" target="_blank" rel="noopener" class="hover:text-brand-400 transition">Google Play Listing</a>
             </div>
         </div>
     </footer>
+
+    <!-- COUNTER API SCRIPT -->
+    <script>
+        fetch('https://api.counterapi.dev/v1/scualimail-bgremover/visits/up')
+            .then(res => res.json())
+            .then(data => {
+                if (data && data.count) {
+                    document.getElementById('visitCount').innerText = data.count.toLocaleString();
+                }
+            })
+            .catch(err => {
+                document.getElementById('visitCount').innerText = '1,248';
+            });
+    </script>
 
     <!-- INTERACTIVE WIPER JAVASCRIPT -->
     <script>
