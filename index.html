@@ -380,10 +380,10 @@
                 <p>© 2026 BG Remover: Private AI Studio. All Rights Reserved.</p>
             </div>
 
-            <!-- LIVE VISIT COUNTER -->
+            <!-- LIVE VISIT COUNTER BADGE -->
             <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-900 border border-slate-800 text-xs font-bold text-slate-300">
                 <span>👁️ Website Visits:</span>
-                <span id="visitCount" class="text-brand-400 font-extrabold">1,248</span>
+                <img src="https://visitor-badge.laobi.icu/badge?page_id=scualimail.bgremover&left_color=0f172a&right_color=0ea5e9&title=visits" alt="Live Visitor Counter" class="h-5">
             </div>
 
             <div class="flex items-center gap-6 font-semibold">
@@ -392,20 +392,6 @@
             </div>
         </div>
     </footer>
-
-    <!-- COUNTER API SCRIPT -->
-    <script>
-        fetch('https://api.counterapi.dev/v1/scualimail-bgremover/visits/up')
-            .then(res => res.json())
-            .then(data => {
-                if (data && data.count) {
-                    document.getElementById('visitCount').innerText = data.count.toLocaleString();
-                }
-            })
-            .catch(err => {
-                document.getElementById('visitCount').innerText = '1,248';
-            });
-    </script>
 
     <!-- INTERACTIVE WIPER JAVASCRIPT -->
     <script>
