@@ -7,9 +7,9 @@
     <meta name="description" content="Instant AI background removal, photo editing suite & passport photo studio. 100% on-device local processing, zero cloud uploads. Passport specs for 50+ countries.">
 
     <!-- Google Search Favicon & Apple Touch Icon Declarations -->
-    <link rel="icon" type="image/png" href="assets/app_icon.png">
-    <link rel="shortcut icon" type="image/png" href="assets/app_icon.png">
-    <link rel="apple-touch-icon" href="assets/app_icon.png">
+    <link rel="icon" type="image/png" href="assets/app_icon.webp">
+    <link rel="shortcut icon" type="image/png" href="assets/app_icon.webp">
+    <link rel="apple-touch-icon" href="assets/app_icon.webp">
 
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -86,6 +86,23 @@
             box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
         }
     </style>
+
+    <!-- SEO Indexability Meta Tags -->
+    <link rel="canonical" href="https://scualimail.github.io/">
+    <meta name="robots" content="index, follow">
+
+    <!-- Open Graph & X (Twitter) Social Media Cards -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="BG Remover: Private AI Studio">
+    <meta property="og:description" content="Instant AI background removal & passport photo studio. 100% on-device local processing.">
+    <meta property="og:image" content="https://scualimail.github.io/assets/app_icon.webp">
+    <meta property="og:url" content="https://scualimail.github.io/">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="BG Remover: Private AI Studio">
+    <meta name="twitter:description" content="Instant AI background removal & passport photo studio. 100% on-device local processing.">
+    <meta name="twitter:image" content="https://scualimail.github.io/assets/app_icon.webp">
+
 </head>
 <body class="min-h-screen flex flex-col justify-between antialiased">
 
@@ -93,7 +110,7 @@
     <header class="sticky top-0 z-50 px-4 sm:px-8 py-3 bg-white/90 backdrop-blur-md border-b border-slate-200">
         <div class="max-w-7xl mx-auto flex items-center justify-between">
             <a href="#" class="flex items-center gap-3">
-                <img src="assets/app_icon.png" alt="BG Remover Icon" class="w-10 h-10 rounded-xl shadow-md">
+                <img src="assets/app_icon.webp" alt="BG Remover Icon" class="w-10 h-10 rounded-xl shadow-md">
                 <span class="font-extrabold text-slate-900 text-lg tracking-tight">BG REMOVER: <span class="text-brand-500">PRIVATE AI STUDIO</span></span>
             </a>
 
@@ -166,10 +183,10 @@
         <div class="lg:col-span-4 flex flex-col items-center justify-center space-y-2">
             <span class="text-xs font-extrabold text-emerald-600 uppercase tracking-wider">↔ Drag Wiper To Test</span>
             <div class="wiper-container w-full max-w-[380px] aspect-square relative border-4 border-white shadow-2xl">
-                <img src="assets/blonde_messy.png" alt="Original Photo Before AI Cutout" class="absolute inset-0 w-full h-full object-cover">
+                <img src="assets/blonde_messy.webp" alt="Original Photo Before AI Cutout" class="absolute inset-0 w-full h-full object-cover">
 
                 <div id="wiperCutout" class="absolute inset-0 w-1/2 overflow-hidden z-10 border-r-2 border-brand-500">
-                    <img src="assets/blonde_cutout.png" alt="Clean AI Background Cutout" class="absolute inset-0 w-[380px] max-w-none h-full object-cover bg-slate-100">
+                    <img src="assets/blonde_cutout.webp" alt="Clean AI Background Cutout" class="absolute inset-0 w-[380px] max-w-none h-full object-cover bg-slate-100">
                 </div>
 
                 <div id="wiperBar" class="wiper-line left-1/2">
@@ -196,7 +213,7 @@
             <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch">
                 <div class="glass-card p-5 rounded-3xl bg-white border border-slate-200 shadow-lg space-y-3 flex flex-col justify-between">
                     <div class="overflow-hidden rounded-2xl border border-slate-200 shadow-sm aspect-square">
-                        <img src="assets/square_demo_s1_wiper.png" alt="Instant AI Background Cutout Demo" class="w-full h-full object-cover">
+                        <img src="assets/square_demo_s1_wiper.webp" alt="Instant AI Background Cutout Demo" class="w-full h-full object-cover">
                     </div>
                     <div class="space-y-1">
                         <h3 class="text-lg font-extrabold text-slate-900">Instant AI Cutout & Eraser</h3>
@@ -206,7 +223,7 @@
 
                 <div class="glass-card p-5 rounded-3xl bg-white border border-slate-200 shadow-lg space-y-3 flex flex-col justify-between">
                     <div class="overflow-hidden rounded-2xl border border-slate-200 shadow-sm aspect-square">
-                        <img src="assets/square_demo_s2_colors.png" alt="Studio Color Swapper Demo" class="w-full h-full object-cover">
+                        <img src="assets/square_demo_s2_colors.webp" alt="Studio Color Swapper Demo" class="w-full h-full object-cover">
                     </div>
                     <div class="space-y-1">
                         <h3 class="text-lg font-extrabold text-slate-900">Studio Color Swapper</h3>
@@ -217,7 +234,7 @@
                 <!-- Card 3: Replace Any Background with Any Image -->
                 <div class="glass-card p-5 rounded-3xl bg-white border border-slate-200 shadow-lg space-y-3 flex flex-col justify-between">
                     <div class="overflow-hidden rounded-2xl border border-slate-200 shadow-sm w-full bg-slate-50 flex items-center justify-center p-1">
-                        <img src="assets/asset_gemini_cutout.png" alt="Replace Any Background with Any Image" class="w-full h-auto max-h-[460px] object-contain rounded-xl">
+                        <img src="assets/asset_gemini_cutout.webp" alt="Replace Any Background with Any Image" class="w-full h-auto max-h-[460px] object-contain rounded-xl">
                     </div>
                     <div class="space-y-1">
                         <h3 class="text-lg font-extrabold text-slate-900">Replace Any Background with Any Image</h3>
@@ -240,7 +257,7 @@
         <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-center">
             <div class="glass-card p-5 rounded-3xl bg-white border border-slate-200 shadow-lg space-y-3">
                 <div class="overflow-hidden rounded-2xl border border-slate-200 shadow-sm">
-                    <img src="assets/lion_snap_3.png" alt="Zoom & Pan and Edit" class="w-full h-auto object-cover">
+                    <img src="assets/lion_snap_3.webp" alt="Zoom & Pan and Edit" class="w-full h-auto object-cover">
                 </div>
                 <div class="space-y-1">
                     <h3 class="text-lg font-extrabold text-slate-900">Zoom & Pan and Edit</h3>
@@ -250,7 +267,7 @@
 
             <div class="glass-card p-5 rounded-3xl bg-white border border-slate-200 shadow-lg space-y-3">
                 <div class="overflow-hidden rounded-2xl border border-slate-200 shadow-sm">
-                    <img src="assets/lion_snap_4.png" alt="Brightness & Contrast" class="w-full h-auto object-cover">
+                    <img src="assets/lion_snap_4.webp" alt="Brightness & Contrast" class="w-full h-auto object-cover">
                 </div>
                 <div class="space-y-1">
                     <h3 class="text-lg font-extrabold text-slate-900">Brightness & Contrast</h3>
@@ -260,7 +277,7 @@
 
             <div class="glass-card p-5 rounded-3xl bg-white border border-slate-200 shadow-lg space-y-3">
                 <div class="overflow-hidden rounded-2xl border border-slate-200 shadow-sm">
-                    <img src="assets/asset_screenshot_editor_tools.png" alt="Full Crop & Adjustment Controls" class="w-full h-auto object-cover">
+                    <img src="assets/asset_screenshot_editor_tools.webp" alt="Full Crop & Adjustment Controls" class="w-full h-auto object-cover">
                 </div>
                 <div class="space-y-1">
                     <h3 class="text-lg font-extrabold text-slate-900">Full Crop & Adjustment Controls</h3>
@@ -279,59 +296,65 @@
                 <p class="text-slate-600 text-sm font-medium">Matches the size and layout requirements of 50+ countries with automatic head sizing, eye alignment, expression check, and print sheet generation.</p>
             </div>
 
-            <!-- Passport Screenshots Grid (Exact Sequence 1 through 9) -->
+            <!-- Passport Screenshots Grid (Exact Sequence 1 through 10) -->
             <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-6">
-                <!-- 1. Laser Compliance Scan -->
+                <!-- 1. Country Selection -->
                 <div class="glass-card p-3 rounded-2xl text-center space-y-2">
-                    <img src="assets/screenshot_passport_scan.png" alt="Laser Compliance Scan" class="w-full h-auto rounded-xl border border-slate-200">
-                    <span class="text-xs font-bold text-slate-800">Laser Compliance Scan</span>
+                    <img src="assets/screenshot_country_selection.webp" alt="Country Selection" class="w-full h-auto rounded-xl border border-slate-200">
+                    <span class="text-xs font-bold text-slate-800">Country Selection</span>
                 </div>
 
-                <!-- 2. Head & Expression Check -->
+                <!-- 2. Face expression AI check -->
                 <div class="glass-card p-3 rounded-2xl text-center space-y-2">
-                    <img src="assets/screenshot_smile_detected.png" alt="Head & Expression Check" class="w-full h-auto rounded-xl border border-slate-200">
+                    <img src="assets/screenshot_smile_lady.webp" alt="Face expression AI check" class="w-full h-auto rounded-xl border border-slate-200">
+                    <span class="text-xs font-bold text-slate-800">Face expression AI check</span>
+                </div>
+
+                <!-- 3. Head & Expression Check -->
+                <div class="glass-card p-3 rounded-2xl text-center space-y-2">
+                    <img src="assets/screenshot_smile_check.webp" alt="Head & Expression Check" class="w-full h-auto rounded-xl border border-slate-200">
                     <span class="text-xs font-bold text-slate-800">Head & Expression Check</span>
                 </div>
 
-                <!-- 3. Glare Check (from Glare.png) -->
+                <!-- 4. Glare Check -->
                 <div class="glass-card p-3 rounded-2xl text-center space-y-2">
-                    <img src="assets/screenshot_glare_scan.png" alt="Glare Check" class="w-full h-auto rounded-xl border border-slate-200">
+                    <img src="assets/screenshot_glare_lady.webp" alt="Glare Check" class="w-full h-auto rounded-xl border border-slate-200">
                     <span class="text-xs font-bold text-slate-800">Glare Check</span>
                 </div>
 
-                <!-- 4. Glare Verification Passed (from Glare Check.png) -->
+                <!-- 5. Glare Verification Passed -->
                 <div class="glass-card p-3 rounded-2xl text-center space-y-2">
-                    <img src="assets/screenshot_glare_check.png" alt="Glare Verification Passed" class="w-full h-auto rounded-xl border border-slate-200">
+                    <img src="assets/screenshot_glare_check_new.webp" alt="Glare Verification Passed" class="w-full h-auto rounded-xl border border-slate-200">
                     <span class="text-xs font-bold text-slate-800">Glare Verification Passed</span>
                 </div>
 
-                <!-- 5. 100% On-Device AI -->
+                <!-- 6. 100% On-Device AI -->
                 <div class="glass-card p-3 rounded-2xl text-center space-y-2">
-                    <img src="assets/screenshot_on_device.png" alt="100% On-Device AI Engine" class="w-full h-auto rounded-xl border border-slate-200">
+                    <img src="assets/screenshot_serious_lady.webp" alt="100% On-Device AI" class="w-full h-auto rounded-xl border border-slate-200">
                     <span class="text-xs font-bold text-slate-800">100% On-Device AI</span>
                 </div>
 
-                <!-- 6. Matches 50+ Country Specs -->
+                <!-- 7. Matches 50+ Country Specs -->
                 <div class="glass-card p-3 rounded-2xl text-center space-y-2">
-                    <img src="assets/screenshot_success.png" alt="Matches 50+ Country Specs" class="w-full h-auto rounded-xl border border-slate-200">
+                    <img src="assets/screenshot_compliant_new.webp" alt="Matches 50+ Country Specs" class="w-full h-auto rounded-xl border border-slate-200">
                     <span class="text-xs font-bold text-slate-800">Matches 50+ Country Specs</span>
                 </div>
 
-                <!-- 7. 4x6" PDF Print Sheet -->
+                <!-- 8. 4x6" PDF Print Sheet -->
                 <div class="glass-card p-3 rounded-2xl text-center space-y-2">
-                    <img src="assets/screenshot_pdf4.png" alt="4x6 Print PDF Sheet" class="w-full h-auto rounded-xl border border-slate-200">
+                    <img src="assets/screenshot_pdf4.webp" alt="4x6 Print PDF Sheet" class="w-full h-auto rounded-xl border border-slate-200">
                     <span class="text-xs font-bold text-slate-800">4x6" PDF Print Sheet</span>
                 </div>
 
-                <!-- 8. 8-Photo Print Grid -->
+                <!-- 9. 8-Photo Print Grid -->
                 <div class="glass-card p-3 rounded-2xl text-center space-y-2">
-                    <img src="assets/screenshot_pdf8.png" alt="8-Photo Print Grid" class="w-full h-auto rounded-xl border border-slate-200">
+                    <img src="assets/screenshot_pdf8.webp" alt="8-Photo Print Grid" class="w-full h-auto rounded-xl border border-slate-200">
                     <span class="text-xs font-bold text-slate-800">8-Photo Print Grid</span>
                 </div>
 
-                <!-- 9. 16-Photo Print Grid -->
+                <!-- 10. 16-Photo Print Grid -->
                 <div class="glass-card p-3 rounded-2xl text-center space-y-2">
-                    <img src="assets/screenshot_pdf16.png" alt="16-Photo Print Grid" class="w-full h-auto rounded-xl border border-slate-200">
+                    <img src="assets/screenshot_pdf16.webp" alt="16-Photo Print Grid" class="w-full h-auto rounded-xl border border-slate-200">
                     <span class="text-xs font-bold text-slate-800">16-Photo Print Grid</span>
                 </div>
             </div>
@@ -393,11 +416,6 @@
             <div class="flex items-center gap-6 font-semibold">
                 <a href="https://scualimail.github.io/BG-Remover-Privacy-Policy/privacy-policy.html" target="_blank" rel="noopener" class="hover:text-brand-400 transition">Privacy Policy</a>
                 <a href="https://play.google.com/store/apps/details?id=com.scualimail.bgremover" target="_blank" rel="noopener" class="hover:text-brand-400 transition">Google Play Listing</a>
-                <a href="https://fazier.com/launches/scualimail.github.io" target="_blank"><img src="https://fazier.com/api/v1//public/badges/launch_badges.svg?badge_type=featured&theme=light" width=250 alt="Fazier badge" /></a>
-                <a href="https://smollaunch.com" target="_blank" rel="noopener">
-                <img src="https://smollaunch.com/badges/featured.svg" alt="BG Remover: private Ai studio — Featured on Smol Launch" loading="lazy" width="250" height="60" />
-                </a>
-                <a href="https://startupfa.me/s/bg-remover?utm_source=scualimail.github.io" target="_blank"><img src="https://startupfa.me/badges/featured-badge-small.webp" alt="BG Remover - Featured on Startup Fame" width="224" height="36" /></a>
             </div>
         </div>
     </footer>
