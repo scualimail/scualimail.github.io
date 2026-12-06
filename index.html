@@ -289,7 +289,7 @@
 
     <!-- MODULE 03: PASSPORT PHOTO STUDIO & COMPLIANCE VERIFICATION -->
     <section id="passport-studio" class="bg-white border-y border-slate-200 py-20">
-        <div class="max-w-7xl mx-auto px-4 sm:px-8 space-y-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-8 space-y-12">
             <div class="text-center max-w-3xl mx-auto space-y-3">
                 <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-700 font-bold text-xs uppercase tracking-wider">Module 03</span>
                 <h2 class="text-3xl font-black text-slate-900">Passport Photo Studio & Compliance Verification (50+ Countries)</h2>
@@ -358,8 +358,104 @@
                     <span class="text-xs font-bold text-slate-800">16-Photo Print Grid</span>
                 </div>
             </div>
+
+            <!-- VIBRANT INTERACTIVE COUNTRY SPECS DIRECTORY -->
+            <div class="mt-16 pt-10 border-t border-slate-200 space-y-8">
+                <div class="text-center max-w-3xl mx-auto space-y-2">
+                    <span class="px-3 py-1 rounded-full bg-sky-100 text-brand-600 font-bold text-xs uppercase tracking-wider">Interactive Country Directory</span>
+                    <h3 class="text-2xl font-black text-slate-900">Browse Passport & ID Photo Specifications (50+ Countries)</h3>
+                    <p class="text-slate-600 text-xs font-medium">Click any document type below to view dimensions, margin requirements, background rules, and reference sources.</p>
+                </div>
+
+                <!-- Search Input Bar -->
+                <div class="max-w-xl mx-auto">
+                    <div class="relative">
+                        <input type="text" id="countrySearchInput" placeholder="🔍 Search by country (e.g. France, Brazil, United States)..." class="w-full px-5 py-3.5 rounded-2xl border-2 border-brand-500 bg-white text-sm text-slate-800 font-medium focus:outline-none focus:ring-4 focus:ring-brand-500/20 shadow-md transition">
+                    </div>
+                </div>
+
+                <!-- Interactive Country Grid -->
+                <div id="countryGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-3">
+                    <!-- Country Cards dynamically rendered by JavaScript -->
+                </div>
+            </div>
         </div>
     </section>
+
+    <!-- COUNTRY SPEC MODAL / DETAIL VIEW -->
+    <div id="specModal" class="fixed inset-0 z-50 bg-slate-900/80 backdrop-blur-md hidden flex items-center justify-center p-4 sm:p-6 overflow-y-auto">
+        <div class="bg-white rounded-3xl max-w-4xl w-full p-6 sm:p-8 space-y-6 shadow-2xl border border-slate-200 max-h-[90vh] overflow-y-auto relative">
+            <button id="closeModalBtn" class="absolute top-6 right-6 w-10 h-10 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-lg flex items-center justify-center transition">✕</button>
+
+            <!-- Modal Header -->
+            <div>
+                <h3 id="modalCountryTitle" class="text-2xl sm:text-3xl font-black text-slate-900">🇫🇷 France — Passport</h3>
+                <p class="text-xs font-semibold text-brand-600 mt-1">Country Specifications</p>
+            </div>
+
+            <!-- Clickable Document Tabs & Top-Right Reference URL Button -->
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-1 border-b border-slate-200 pb-3">
+                <div id="modalDocumentTabs" class="flex flex-wrap gap-2">
+                    <!-- Document tabs rendered dynamically -->
+                </div>
+                <a id="specGovLink" href="https://www.service-public.fr/particuliers/vosdroits/F10619" target="_blank" rel="noopener" class="bg-emerald-600 hover:bg-emerald-700 text-white px-3.5 py-1.5 rounded-xl font-bold text-xs transition inline-flex items-center gap-1.5 flex-shrink-0">
+                    🔗 Reference URL
+                </a>
+            </div>
+
+            <!-- Structured Spec Sections -->
+            <div class="space-y-4 text-xs sm:text-sm text-slate-800">
+                <!-- Section 1: Dimensions -->
+                <div class="p-5 rounded-2xl bg-sky-50/80 border border-sky-200 space-y-2">
+                    <div id="specDimHeader" class="font-black text-brand-600 text-sm flex items-center gap-2">📐 Photo Dimensions & Digital Specs</div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-slate-700">
+                        <div>• Printed Photo Size: <strong id="specPrintedSize" class="text-slate-900 font-black">35.0 × 45.0 mm</strong></div>
+                        <div>• Digital Pixel Specs: <strong id="specDigitalPixels" class="text-slate-900 font-black">600 × 600 px</strong></div>
+                        <div>• Max File Size Limit: <strong id="specFileSize" class="text-slate-900 font-black">10 MB (10,240 KB)</strong></div>
+                        <div>• Digital Aspect Ratio: <strong id="specAspectRatio" class="text-slate-900 font-black">7:9</strong></div>
+                        <div class="sm:col-span-2">• Application Routes: <strong id="specRoutes" class="text-emerald-600 font-black">Printed Physical Photo & Official ANTS E-Photo Code Route</strong></div>
+                    </div>
+                </div>
+
+                <!-- Section 2: Head Size & Margins -->
+                <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+                    <div id="specHeadHeader" class="font-black text-brand-600 text-sm flex items-center gap-2">👤 Head Size & Margin Requirements</div>
+                    <div class="space-y-1.5 text-slate-700">
+                        <div>• Head Height (Chin to Crown): <strong id="specHeadHeight" class="text-slate-900 font-black">32.0 – 36.0 mm (70% – 80% of photo height)</strong></div>
+                        <div>• Alignment: <strong id="specAlignment" class="text-slate-900 font-black">Centered, straight head alignment with zero tilt</strong></div>
+                        <div>• Facial Expression: <strong id="specExpression" class="text-slate-900 font-black">Neutral expression, mouth closed, eyes open and clearly visible</strong></div>
+                    </div>
+                </div>
+
+                <!-- Section 3: Background Color Rules -->
+                <div class="p-5 rounded-2xl bg-amber-50/80 border border-amber-200 space-y-2">
+                    <div class="font-black text-amber-800 text-sm flex items-center gap-2">🎨 Background Color Rules & Allowed Swatches</div>
+                    <div class="space-y-2 text-amber-950">
+                        <div>• Allowed Colors: <strong id="specBgColors" class="text-slate-900 font-black">Off-White / Light Grey (#E5E5E5) or Light Blue (#D0E0FF)</strong></div>
+                        <div id="specColorSwatches" class="flex flex-wrap gap-2 pt-1">
+                            <span class="px-3 py-1 rounded-lg bg-slate-100 border border-slate-300 text-xs font-bold text-slate-800">⚪ #E5E5E5</span>
+                            <span class="px-3 py-1 rounded-lg bg-blue-100 border border-sky-400 text-xs font-bold text-slate-800">🔵 #D0E0FF</span>
+                        </div>
+                        <div id="specBgWarning" class="text-red-600 font-black pt-1">⚠️ Requirement: Pure white background (#FFFFFF) is EXPLICITLY FORBIDDEN by the French Ministry of Interior.</div>
+                    </div>
+                </div>
+
+                <!-- Section 4: Glasses Regulations -->
+                <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+                    <div class="font-black text-brand-600 text-sm flex items-center gap-2">👓 Eyewear & Glasses Regulations</div>
+                    <div class="space-y-1.5 text-slate-700">
+                        <div>• Clear Glasses: <strong id="specGlassesAllowed" class="text-emerald-600 font-black">Allowed ONLY if lenses are clear with zero flash glare or reflections</strong></div>
+                        <div>• Forbidden: <strong class="text-red-600 font-black">Tinted lenses, heavy dark frames hiding eyes, or flash glare on glass</strong></div>
+                    </div>
+                </div>
+
+                <!-- Modal Bottom Legal Disclaimer Link -->
+                <div class="pt-3 border-t border-slate-200 text-center">
+                    <p class="text-[11px] text-slate-500 font-medium">Specifications are provided for informational guidance. For full legal terms, please read our <a href="https://scualimail.github.io/disclaimer.html" target="_blank" rel="noopener" class="text-brand-600 font-bold underline hover:text-brand-700 transition">Legal Disclaimer</a>.</p>
+                </div>
+            </div>
+        </div>
+    </div>
 
     <!-- GOOGLE PLAY DEVELOPER SAFETY & OFFICIAL PRIVACY POLICY SECTION -->
     <section id="privacy" class="bg-slate-900 text-white py-20">
@@ -392,10 +488,15 @@
 
                 <div class="p-6 rounded-2xl bg-slate-800/80 border border-slate-700 space-y-3">
                     <div class="text-brand-400 font-bold text-base">🔗 Official Legal Links</div>
-                    <p class="text-slate-300 leading-relaxed mb-3">Access our full legal privacy documentation for Play Console compliance:</p>
-                    <a href="https://scualimail.github.io/BG-Remover-Privacy-Policy/privacy-policy.html" target="_blank" rel="noopener" class="inline-block bg-brand-500 hover:bg-brand-600 text-white px-4 py-2 rounded-xl font-bold text-xs transition">
-                        📄 View Official Privacy Policy Page
-                    </a>
+                    <p class="text-slate-300 leading-relaxed mb-3">Access our full legal privacy documentation and disclaimer:</p>
+                    <div class="flex flex-wrap gap-2">
+                        <a href="https://scualimail.github.io/BG-Remover-Privacy-Policy/privacy-policy.html" target="_blank" rel="noopener" class="inline-block bg-brand-500 hover:bg-brand-600 text-white px-3.5 py-2 rounded-xl font-bold text-xs transition">
+                            📄 Privacy Policy
+                        </a>
+                        <a href="https://scualimail.github.io/disclaimer.html" target="_blank" rel="noopener" class="inline-block bg-slate-700 hover:bg-slate-600 text-slate-200 px-3.5 py-2 rounded-xl font-bold text-xs transition">
+                            ⚖️ Legal Disclaimer
+                        </a>
+                    </div>
                 </div>
             </div>
         </div>
@@ -427,8 +528,9 @@
         </div>
     </footer>
 
-    <!-- INTERACTIVE WIPER JAVASCRIPT -->
+    <!-- INTERACTIVE WIPER & COUNTRY DIRECTORY JAVASCRIPT -->
     <script>
+        // Wiper Slider Logic
         const container = document.querySelector('.wiper-container');
         const cutout = document.getElementById('wiperCutout');
         const bar = document.getElementById('wiperBar');
@@ -453,6 +555,260 @@
         container.addEventListener('touchstart', (e) => { isDragging = true; updateWiper(e.touches[0].clientX); });
         window.addEventListener('touchmove', (e) => { if (isDragging) updateWiper(e.touches[0].clientX); });
         window.addEventListener('touchend', () => { isDragging = false; });
+
+        // PURE DYNAMIC JSON LOADER FROM assets/id_specs.json (INCLUDES PIXELS & MB FILE SIZES!)
+        let countrySpecsDatabase = [];
+
+        const colorNameMap = {
+            "#FFFFFF": "White",
+            "#E5E5E5": "Light Grey",
+            "#D0E0FF": "Light Blue",
+            "#F5F5DC": "Beige",
+            "#E2E8F0": "Light Grey",
+            "#F8FAFC": "Off-White",
+            "#F1F5F9": "Light Cream",
+            "#000000": "Black"
+        };
+
+        function parseSpecsData(data) {
+            const db = {};
+
+            data.forEach(entry => {
+                const cc = (entry.countryCode || entry.code || "").toUpperCase();
+                const cname = entry.country;
+                if (!cc || !cname) return;
+
+                const doc = entry.document || "Passport";
+                const suppDocs = (entry.supportedDocuments && entry.supportedDocuments.length > 0)
+                    ? entry.supportedDocuments
+                    : [doc];
+
+                if (!db[cc]) {
+                    db[cc] = {
+                        code: cc,
+                        flagUrl: `https://flagcdn.com/24x18/${cc.toLowerCase()}.png`,
+                        country: cname,
+                        documents: {}
+                    };
+                }
+
+                let printedSize = `${entry.width || 35.0} × ${entry.height || 45.0} mm`;
+                if (entry.unit === 'in') {
+                    printedSize += ` (${entry.width}×${entry.height} in)`;
+                }
+
+                const dspecs = entry.digitalSpecs || {};
+                const aspect = dspecs.aspect_ratio || `${entry.width || 35}:${entry.height || 45}`;
+
+                // FORMAT PIXEL DIMENSIONS & MAX FILE SIZE IN MB/KB
+                let digitalPixels = 'Auto-Scaled HD';
+                if (dspecs.width_px && dspecs.height_px) {
+                    digitalPixels = `${dspecs.width_px} × ${dspecs.height_px} px`;
+                } else if (dspecs.min_width_px && dspecs.min_height_px) {
+                    digitalPixels = `Min ${dspecs.min_width_px} × ${dspecs.min_height_px} px`;
+                    if (dspecs.max_width_px && dspecs.max_height_px) {
+                        digitalPixels += ` (Max ${dspecs.max_width_px}×${dspecs.max_height_px} px)`;
+                    }
+                }
+
+                let fileSizeStr = 'Standard HD';
+                if (dspecs.max_file_size_kb) {
+                    const kb = dspecs.max_file_size_kb;
+                    if (kb >= 1024) {
+                        fileSizeStr = `${(kb / 1024).toFixed(0)} MB (${kb.toLocaleString()} KB)`;
+                    } else {
+                        fileSizeStr = `${kb} KB`;
+                    }
+                }
+
+                let routes = "Printed Physical Photo";
+                if (entry.supportedRoutes) {
+                    routes = entry.supportedRoutes.map(r => strTitle(String(r).replace(/_/g, ' '))).join(' & ');
+                }
+
+                const minH = entry.min_head_height_mm || 32.0;
+                const maxH = entry.max_head_height_mm || 36.0;
+                let headH = `${minH} – ${maxH} mm`;
+                if (entry.min_head_percent) {
+                    const minPct = Math.round(entry.min_head_percent * 100);
+                    const maxPct = Math.round((entry.max_head_percent || 0.8) * 100);
+                    headH += ` (${minPct}% – ${maxPct}% of photo height)`;
+                }
+
+                const bgName = entry.bgColorName || 'Plain Light';
+                const bgHex = (entry.bgColorHex || '#FFFFFF').toUpperCase();
+                const swatches = (entry.bgAllowedColors || [bgHex]).map(s => s.toUpperCase());
+
+                let bgWarn = entry.bgColorDescription || `Plain ${bgName} background mandatory.`;
+                if (entry.bgRule === 'not_white') {
+                    bgWarn = `⚠️ Requirement: Pure white background (#FFFFFF) is EXPLICITLY FORBIDDEN by ${cname} Ministry of Interior.`;
+                }
+
+                let glasses = "Allowed if lenses are clear with zero flash glare or reflections.";
+                if (entry.glassesRule === 'forbidden') {
+                    glasses = "FORBIDDEN: Glasses are strictly not allowed in official photos.";
+                }
+
+                const govLink = entry.sourceUrl || dspecs.source_url_digital || 'https://www.google.com';
+
+                const docDetail = {
+                    printedSize,
+                    digitalPixels,
+                    fileSizeStr,
+                    aspectRatio: aspect,
+                    routes,
+                    headHeight: headH,
+                    bgColors: bgName,
+                    swatches,
+                    bgWarning: bgWarn,
+                    glasses,
+                    govLink
+                };
+
+                // Store exact document details from JSON
+                db[cc].documents[doc] = docDetail;
+
+                // Store for each supportedDocument listed in JSON
+                suppDocs.forEach(sd => {
+                    if (!db[cc].documents[sd]) {
+                        db[cc].documents[sd] = docDetail;
+                    }
+                });
+            });
+
+            return Object.values(db);
+        }
+
+        function strTitle(str) {
+            return str.replace(/\w\S*/g, txt => txt.charAt(0).toUpperCase() + txt.substr(1).toLowerCase());
+        }
+
+        function renderCountryGrid(filterText = '') {
+            const grid = document.getElementById('countryGrid');
+            if (!grid) return;
+            grid.innerHTML = '';
+
+            const filtered = countrySpecsDatabase.filter(c =>
+                c.country.toLowerCase().includes(filterText.toLowerCase()) ||
+                c.code.toLowerCase().includes(filterText.toLowerCase()) ||
+                Object.keys(c.documents).some(d => d.toLowerCase().includes(filterText.toLowerCase()))
+            );
+
+            filtered.forEach(c => {
+                const card = document.createElement('div');
+                card.className = 'glass-card p-2.5 rounded-xl bg-white border border-slate-200 shadow-sm space-y-1.5 hover:border-brand-500 transition cursor-pointer flex flex-col justify-between';
+
+                const docKeys = Object.keys(c.documents);
+                let docBadgesHtml = docKeys.map(doc => `
+                    <span class="doc-badge px-1.5 py-0.5 rounded bg-slate-100 hover:bg-brand-500 hover:text-white text-slate-700 text-[9px] font-bold transition inline-block" data-country="${c.code}" data-doc="${doc.replace(/"/g, '&quot;')}">
+                        ${doc}
+                    </span>
+                `).join(' ');
+
+                card.innerHTML = `
+                    <div class="flex items-center justify-between pb-1 border-b border-slate-100">
+                        <span class="text-xs font-black text-slate-900 flex items-center gap-1.5 truncate">
+                            <img src="${c.flagUrl}" class="w-4 h-3 rounded shadow-sm object-cover flex-shrink-0" alt="${c.country} Flag">
+                            <span class="truncate">${c.country}</span>
+                        </span>
+                        <span class="text-[9px] font-extrabold px-1.5 py-0.2 rounded bg-brand-50 text-brand-600 border border-brand-200 flex-shrink-0">${c.code}</span>
+                    </div>
+                    <div class="flex flex-wrap gap-1 pt-0.5">
+                        ${docBadgesHtml}
+                    </div>
+                `;
+
+                card.addEventListener('click', (e) => {
+                    const badge = e.target.closest('.doc-badge');
+                    const selectedDoc = badge ? badge.dataset.doc : docKeys[0];
+                    openSpecModal(c.code, selectedDoc);
+                });
+
+                grid.appendChild(card);
+            });
+        }
+
+        function openSpecModal(countryCode, activeDocName) {
+            const c = countrySpecsDatabase.find(item => item.code === countryCode);
+            if (!c) return;
+
+            const docKeys = Object.keys(c.documents);
+            const selectedDocKey = c.documents[activeDocName] ? activeDocName : docKeys[0];
+            const d = c.documents[selectedDocKey];
+
+            document.getElementById('modalCountryTitle').innerHTML = `<img src="${c.flagUrl}" class="w-7 h-5 rounded shadow-sm inline-block me-2 align-middle" alt="${c.country} Flag"> ${c.country} (${c.code}) — ${selectedDocKey}`;
+            document.getElementById('specDimHeader').innerText = `📐 ${selectedDocKey} Photo Dimensions & Digital Specs`;
+            document.getElementById('specHeadHeader').innerText = `👤 ${selectedDocKey} Head Size & Margin Requirements`;
+
+            document.getElementById('specPrintedSize').innerText = d.printedSize;
+
+            const pixelElem = document.getElementById('specDigitalPixels');
+            if (pixelElem) pixelElem.innerText = d.digitalPixels;
+
+            const fileSizeElem = document.getElementById('specFileSize');
+            if (fileSizeElem) fileSizeElem.innerText = d.fileSizeStr;
+
+            document.getElementById('specAspectRatio').innerText = d.aspectRatio;
+            document.getElementById('specRoutes').innerText = d.routes;
+            document.getElementById('specHeadHeight').innerText = d.headHeight;
+            document.getElementById('specBgColors').innerText = d.bgColors;
+            document.getElementById('specBgWarning').innerText = d.bgWarning;
+            document.getElementById('specGlassesAllowed').innerText = d.glasses;
+            document.getElementById('specGovLink').href = d.govLink;
+
+            const tabsContainer = document.getElementById('modalDocumentTabs');
+            tabsContainer.innerHTML = '';
+
+            docKeys.forEach(doc => {
+                const isActive = doc.toLowerCase() === selectedDocKey.toLowerCase();
+                const tabBtn = document.createElement('button');
+                tabBtn.className = `px-3.5 py-1.5 rounded-xl text-xs transition ${isActive ? 'bg-brand-500 text-white font-bold' : 'bg-slate-100 text-slate-700 hover:bg-slate-200 font-semibold'}`;
+                tabBtn.innerText = doc;
+                tabBtn.addEventListener('click', () => switchModalDocTab(c.code, doc));
+                tabsContainer.appendChild(tabBtn);
+            });
+
+            // Render Color Swatches
+            const swatchesContainer = document.getElementById('specColorSwatches');
+            swatchesContainer.innerHTML = (d.swatches || []).map(hex => {
+                const uppercaseHex = hex.toUpperCase();
+                const cName = colorNameMap[uppercaseHex] || d.bgColors || 'Allowed Tone';
+                return `
+                    <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white border border-slate-300 text-xs font-bold text-slate-800 shadow-sm">
+                        <span class="w-4 h-4 rounded-full border border-slate-400 inline-block flex-shrink-0" style="background-color: ${uppercaseHex};"></span>
+                        <span>${cName} <span class="text-slate-500 font-mono font-medium">(${uppercaseHex})</span></span>
+                    </span>
+                `;
+            }).join(' ');
+
+            document.getElementById('specModal').classList.remove('hidden');
+        }
+
+        function switchModalDocTab(countryCode, docName) {
+            openSpecModal(countryCode, docName);
+        }
+
+        document.getElementById('closeModalBtn').addEventListener('click', () => {
+            document.getElementById('specModal').classList.add('hidden');
+        });
+
+        const searchInput = document.getElementById('countrySearchInput');
+        if (searchInput) {
+            searchInput.addEventListener('input', (e) => {
+                renderCountryGrid(e.target.value);
+            });
+        }
+
+        // FETCH assets/id_specs.json LIVE ON PAGE LOAD (PARSES PIXEL SPECS & FILE SIZE LIMITS)
+        fetch('assets/id_specs.json')
+            .then(res => res.json())
+            .then(data => {
+                countrySpecsDatabase = parseSpecsData(data);
+                renderCountryGrid();
+            })
+            .catch(err => {
+                console.log("Loading Specs JSON from assets/id_specs.json...");
+            });
     </script>
 </body>
 </html>
