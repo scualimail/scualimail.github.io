@@ -1,121 +1,123 @@
 #!/usr/bin/env python3
-import argparse
+"""Build crawlable country pages, sitemap.xml and robots.txt from assets/id_specs.json."""
 import json
 import re
-import sys
+from datetime import date
+from html import escape
 from pathlib import Path
-from urllib.request import urlopen, Request
+
+ROOT = Path(__file__).resolve().parent
+BASE = "https://scualimail.github.io"
+STORE = "https://play.google.com/store/apps/details?id=com.scualimail.bgremover"
+CSS = ("body{font-family:system-ui,sans-serif;max-width:760px;margin:auto;padding:20px;"
+       "line-height:1.6;color:#0f172a;background:#f8fafc}a{color:#0284c7}"
+       "table{border-collapse:collapse;width:100%}th,td{border:1px solid #e2e8f0;"
+       "padding:8px;text-align:left;vertical-align:top;background:#fff}")
 
 
-def fetch_json_from_url(url: str):
-    req = Request(url, headers={"User-Agent": "Mozilla/5.0"})
-    with urlopen(req, timeout=30) as resp:
-        return json.loads(resp.read().decode("utf-8"))
-
-
-def load_specs(path: Path, raw_url: str | None = None):
-    if path.exists():
-        return json.loads(path.read_text(encoding="utf-8"))
-    if raw_url:
-        data = fetch_json_from_url(raw_url)
-        path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-        return data
-    raise FileNotFoundError(f"Specs file not found: {path}")
-
-
-def slugify(text: str) -> str:
+def slugify(text):
     return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")
 
 
-def build_seo_pages(specs: list[dict], out_dir: Path, base_url: str):
-    out_dir.mkdir(parents=True, exist_ok=True)
-    by_country: dict[str, list[dict]] = {}
-    for entry in specs:
-        cc = (entry.get("countryCode") or entry.get("code") or "").upper()
-        if not cc:
-            continue
-        by_country.setdefault(cc, []).append(entry)
-
-    index_items = []
-    for cc, entries in sorted(by_country.items(), key=lambda kv: kv[1][0].get("country", kv[0])):
-        country_name = entries[0].get("country", cc)
-        slug = f"{cc.lower()}-{slugify(country_name)}"
-        canonical = f"{base_url.rstrip('/')}/specs/{slug}.html"
-        rows = []
-        for e in entries:
-            doc = e.get("document", "Passport")
-            w = e.get("width", 35)
-            h = e.get("height", 45)
-            unit = e.get("unit", "mm")
-            bg = e.get("bgColorName", "White")
-            rows.append(
-                f"<tr><td>{doc}</td><td>{w} x {h} {unit}</td><td>{bg}</td></tr>"
-            )
-        html = f"""<!DOCTYPE html>
+def page(title, desc, path, body):
+    return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>{country_name} Passport &amp; ID Photo Specs</title>
-  <link rel="canonical" href="{canonical}">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{escape(title)}</title>
+<meta name="description" content="{escape(desc)}">
+<link rel="canonical" href="{BASE}/{path}">
+<link rel="icon" href="/assets/app_icon.webp">
+<style>{CSS}</style>
 </head>
 <body>
-  <h1>{country_name} ({cc}) Photo Specifications</h1>
-  <table>
-    <thead><tr><th>Document</th><th>Size</th><th>Background</th></tr></thead>
-    <tbody>{"".join(rows)}</tbody>
-  </table>
+<p><a href="/">BG Remover home</a> · <a href="/specs/">All countries</a></p>
+{body}
+<p><a href="{STORE}">Make this photo with BG Remover on Google Play</a></p>
+<p><small>For information only; check the official source before applying.
+<a href="/disclaimer.html">Disclaimer</a></small></p>
 </body>
 </html>
 """
-        (out_dir / f"{slug}.html").write_text(html, encoding="utf-8")
-        index_items.append((country_name, cc, f"specs/{slug}.html"))
 
-    index_html = "<ul>\n" + "\n".join(
-        f'<li><a href="{href}">{name} ({cc})</a></li>' for name, cc, href in index_items
-    ) + "\n</ul>\n"
-    (out_dir / "index.html").write_text(index_html, encoding="utf-8")
+
+def rows(e):
+    """Only values present in the JSON are shown; nothing is filled in by default."""
+    d = e.get("digitalSpecs") or {}
+    out = []
+    if e.get("width") and e.get("height"):
+        out.append(("Photo size", f"{e['width']:g} × {e['height']:g} {e.get('unit') or 'mm'}"))
+    if d.get("width_px") and d.get("height_px"):
+        out.append(("Digital size", f"{d['width_px']} × {d['height_px']} px"))
+    elif d.get("min_width_px") and d.get("min_height_px"):
+        out.append(("Minimum digital size", f"{d['min_width_px']} × {d['min_height_px']} px"))
+    if d.get("max_file_size_kb"):
+        out.append(("Maximum file size", f"{d['max_file_size_kb']} KB"))
+    lo, hi = e.get("min_head_height_mm"), e.get("max_head_height_mm")
+    if lo and hi:
+        out.append(("Head height (chin to crown)", f"{lo:g} – {hi:g} mm"))
+    if e.get("bgColorName"):
+        out.append(("Background", e["bgColorName"]))
+    glasses = {"forbidden": "Not allowed", "allowed_if_clear": "Allowed if clear, without glare"}
+    if e.get("glassesRule") in glasses:
+        out.append(("Glasses", glasses[e["glassesRule"]]))
+    if e.get("verifiedDate"):
+        out.append(("Last checked", e["verifiedDate"]))
+    return out
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Build SEO pages from assets/id_specs.json")
-    parser.add_argument(
-        "--specs",
-        default=None,
-        help="Path to specs JSON (defaults to <repo_root>/assets/id_specs.json)",
-    )
-    parser.add_argument(
-        "--raw-url",
-        default="https://raw.githubusercontent.com/scualimail/scualimail.github.io/main/assets/id_specs.json",
-        help="Fallback raw JSON URL if local file is missing",
-    )
-    parser.add_argument("--out-dir", default="specs", help="Output directory for generated HTML")
-    parser.add_argument("--base-url", default="https://scualimail.github.io/", help="Site base URL")
-    args = parser.parse_args()
+    specs = json.loads((ROOT / "assets/id_specs.json").read_text(encoding="utf-8"))
+    countries = {}
+    for e in specs:
+        countries.setdefault((e["countryCode"].upper(), e["country"]), []).append(e)
 
-    repo_root = Path(__file__).resolve().parent
-    candidates = []
-    if args.specs:
-        candidates.append(Path(args.specs))
-    else:
-        candidates.extend([
-            repo_root / "assets" / "id_specs.json",
-            Path("assets/id_specs.json"),
-            repo_root / "specs.json",
-        ])
+    out = ROOT / "specs"
+    out.mkdir(exist_ok=True)
+    links, urls = [], [f"{BASE}/", f"{BASE}/specs/"]
 
-    specs_path = next((p for p in candidates if p.exists()), candidates[0])
-    specs = load_specs(specs_path, raw_url=args.raw_url)
-    if not isinstance(specs, list):
-        raise ValueError("Expected top-level JSON array in id_specs.json")
+    for (cc, name), entries in sorted(countries.items(), key=lambda kv: kv[0][1]):
+        path = f"specs/{cc.lower()}-{slugify(name)}.html"
+        docs, body = [], ""
+        for e in entries:
+            names = e.get("supportedDocuments") or [e.get("document") or "Passport"]
+            docs += [n for n in names if n not in docs]
+            body += f"<h2>{escape(', '.join(names))}</h2>\n<table>"
+            body += "".join(f"<tr><th>{escape(k)}</th><td>{escape(str(v))}</td></tr>" for k, v in rows(e))
+            body += "</table>\n"
+            if str(e.get("sourceUrl", "")).startswith("http"):
+                body += f'<p><a href="{escape(e["sourceUrl"])}" rel="nofollow">Reference source</a></p>\n'
+        title = f"{name} Passport Photo Size and Requirements"
+        desc = f"{name} photo requirements for {', '.join(docs)}: size, head height, background and glasses rules."
+        (ROOT / path).write_text(page(title, desc, path, f"<h1>{escape(title)}</h1>\n{body}"), encoding="utf-8")
+        links.append(f'<li><a href="/{path}">{escape(name)} passport photo requirements</a></li>')
+        urls.append(f"{BASE}/{path}")
 
-    build_seo_pages(specs, repo_root / args.out_dir, args.base_url)
-    print(f"Built SEO pages from {specs_path} ({len(specs)} entries)")
+    listing = "<h1>Passport Photo Requirements by Country</h1>\n<ul>\n" + "\n".join(links) + "\n</ul>"
+    (out / "index.html").write_text(
+        page("Passport Photo Requirements by Country", "Passport and ID photo sizes and rules by country.",
+             "specs/", listing), encoding="utf-8")
+
+    today = date.today().isoformat()
+    (ROOT / "sitemap.xml").write_text(
+        '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        + "".join(f"  <url><loc>{u}</loc><lastmod>{today}</lastmod></url>\n" for u in urls)
+        + "</urlset>\n", encoding="utf-8")
+    (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {BASE}/sitemap.xml\n", encoding="utf-8")
+
+    # Add one footer link to the deployed home page so crawlers can reach the country pages.
+    home = ROOT / "index.html"
+    html = home.read_text(encoding="utf-8")
+    marker = "Google Play Listing</a>"
+    if 'href="/specs/"' not in html:
+        if marker not in html:
+            raise SystemExit("Footer marker not found in index.html")
+        html = html.replace(marker, marker + '\n                <a href="/specs/" class="hover:text-brand-400 transition">Photo specs by country</a>', 1)
+        home.write_text(html, encoding="utf-8")
+
+    print(f"Built {len(links)} country pages, {len(urls)} sitemap URLs")
 
 
 if __name__ == "__main__":
-    try:
-        main()
-    except Exception as exc:
-        print(f"ERROR: {exc}", file=sys.stderr)
-        sys.exit(1)
+    main()
